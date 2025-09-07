@@ -24,7 +24,6 @@ export const Filters = React.memo(() => {
           onChange={(e) => onSearchChange(e.target.value)}
           id="search"
           placeholder="Full Name"
-          value={filters.search}
         />
       </div>
       <div className="flex items-start gap-2 flex-col">

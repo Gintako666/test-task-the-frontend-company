@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useMemo, useRef, useState } from "react";
@@ -14,11 +15,13 @@ export const useUsersTable = () => {
     search: "",
   });
   const { columns } = useUsersTableColumns();
-  const { data } = useMemo(() => {
-    return api.getUsers(filters);
-  }, [filters]);
+  const { data } = useQuery({
+    queryKey: ["users", filters],
+    queryFn: () => api.getUsers(filters),
+  });
+
   const table = useReactTable({
-    data,
+    data: data || [],
     columns,
     getCoreRowModel: getCoreRowModel(),
     debugTable: true,
