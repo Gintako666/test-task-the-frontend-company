@@ -1,6 +1,6 @@
 import React from "react";
 
-import { IOrder } from "@/features/UsersTable/types/IOrder";
+import { IOrder } from "@/shared/types";
 
 export const OrderCard = ({ order }: { order: IOrder }) => {
   return (

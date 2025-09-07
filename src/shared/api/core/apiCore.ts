@@ -1,4 +1,4 @@
-import { IFilter } from "@/features/UsersTable/types";
+import { IFilter } from "@/shared/types";
 
 import users from "../mocks/customers.json";
 import orders from "../mocks/orders.json";

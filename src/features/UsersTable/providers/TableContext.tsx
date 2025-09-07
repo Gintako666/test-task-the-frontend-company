@@ -1,6 +1,6 @@
 import { createContext, ReactNode, useContext } from "react";
 
-import { UseUsersTableValue } from "../types";
+import { UseUsersTableValue } from "../../../shared/types";
 
 export const TableContext = createContext<UseUsersTableValue | null>(null);
 

@@ -1,4 +1,4 @@
-import { useUsersTable } from "../hooks/useUsersTable";
+import { useUsersTable } from "../../features/UsersTable/hooks/useUsersTable";
 
 export type IUser = {
   firstName: string;
@@ -15,10 +15,4 @@ export type IUser = {
   fullName: string;
   avatar: string;
 };
-
 export type UseUsersTableValue = ReturnType<typeof useUsersTable>;
-export type IFilter = {
-  gender: string | null;
-  country: string | null;
-  search: string;
-};

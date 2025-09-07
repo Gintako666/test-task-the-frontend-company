@@ -1,6 +1,6 @@
 import React from "react";
 
-import { Table } from "@/shared/ui/Table/Table";
+import { Table } from "@/shared/ui/Table/ui/Table";
 
 import { Filters } from "./Filters";
 import { TableBody } from "./TableBody";

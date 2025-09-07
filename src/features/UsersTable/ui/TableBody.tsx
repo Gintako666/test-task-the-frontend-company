@@ -4,7 +4,7 @@ import {
   TableBody as TableBodyUI,
   TableCell,
   TableRow,
-} from "@/shared/ui/Table/Table";
+} from "@/shared/ui/Table/ui/Table";
 
 import { useTableContext } from "../providers/TableContext";
 

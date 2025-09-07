@@ -1,15 +1,11 @@
-import {
-  ColumnDef,
-  getCoreRowModel,
-  useReactTable,
-} from "@tanstack/react-table";
+import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useMemo, useRef, useState } from "react";
-import { Link } from "react-router";
 
 import { api } from "@/shared/api/core/apiCore";
 
-import { IFilter, IUser } from "../types";
+import { useUsersTableColumns } from "./useUsersTableColumns";
+import { IFilter } from "../../../shared/types";
 
 export const useUsersTable = () => {
   const [filters, setFilters] = useState<IFilter>({
@@ -17,45 +13,7 @@ export const useUsersTable = () => {
     country: "",
     search: "",
   });
-  const columns = useMemo<Array<ColumnDef<IUser>>>(
-    () => [
-      {
-        accessorKey: "avatar",
-        header: "Avatar",
-        size: 75,
-        cell: (info) => (
-          <img
-            src={info.getValue() as string}
-            alt="avatar"
-            className="size-5 rounded-full"
-          />
-        ),
-      },
-      {
-        accessorKey: "fullName",
-        header: "Full Name",
-        size: 200,
-        cell: (info) => {
-          const userId = info.row.original.id;
-          const fullName = info.getValue();
-          return (
-            <Link
-              to={`/users/${userId}`}
-              className="text-blue-600 hover:text-blue-800 hover:underline"
-            >
-              {fullName as string}
-            </Link>
-          );
-        },
-      },
-      {
-        accessorKey: "email",
-        header: "Email",
-        cell: (info) => info.getValue(),
-      },
-    ],
-    [],
-  );
+  const { columns } = useUsersTableColumns();
   const { data } = useMemo(() => {
     return api.getUsers(filters);
   }, [filters]);

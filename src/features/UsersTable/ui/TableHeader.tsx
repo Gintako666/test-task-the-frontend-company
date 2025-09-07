@@ -1,7 +1,7 @@
 import { flexRender } from "@tanstack/react-table";
 
-import { TableHead, TableRow } from "@/shared/ui/Table/Table";
-import { TableHeader as TableHeaderUI } from "@/shared/ui/Table/Table";
+import { TableHead, TableRow } from "@/shared/ui/Table/ui/Table";
+import { TableHeader as TableHeaderUI } from "@/shared/ui/Table/ui/Table";
 
 import { useTableContext } from "../providers/TableContext";
 export function TableHeader() {
